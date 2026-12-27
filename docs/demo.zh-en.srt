@@ -1,0 +1,34 @@
+1
+00:00:00,800 --> 00:00:08,000
+选择需要录制的屏幕，支持主屏与多屏切换。
+Choose which display to record, including external displays.
+
+2
+00:00:08,117 --> 00:00:11,950
+边操作，边说出你的修改意见。
+Give voice feedback while using your apps.
+
+3
+00:00:12,000 --> 00:00:16,417
+即使没有画线，语音也会被记录并转写。
+Your feedback is recorded and transcribed even without annotations.
+
+4
+00:00:16,500 --> 00:00:23,900
+直接在屏幕上圈出问题，同时说出你的想法。
+Draw directly on your screen and explain what you want to change.
+
+5
+00:00:23,967 --> 00:00:30,200
+一键保存标记，自动清空笔迹，继续操作。
+Save your annotations, clear the screen, and keep working.
+
+6
+00:00:41,000 --> 00:00:48,333
+自动匹配截图与语音，生成结构化反馈报告。
+Automatically pair screenshots with your narration and generate a structured feedback report.
+
+7
+00:00:48,400 --> 00:00:54,933
+复制反馈提示词，粘贴到 Codex、Claude 或 Gemini。
+Copy your feedback prompt and paste it into Codex, Claude, or Gemini.

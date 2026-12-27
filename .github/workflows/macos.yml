@@ -1,0 +1,31 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build for Apple silicon and Intel
+        run: UNIVERSAL=1 ./build.sh
+      - name: Verify binary architectures
+        run: |
+          archs="$(xcrun lipo -archs 'dist/Screen Feedback.app/Contents/MacOS/ScreenFeedback')"
+          echo "$archs" | grep -w arm64
+          echo "$archs" | grep -w x86_64
+      - name: Install FFmpeg for synthetic media tests
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: command -v ffmpeg || brew install ffmpeg
+      - name: Test localization, recording lifecycle, storage and reports
+        run: ./scripts/test.sh
+      - name: Check native controls without screen capture
+        run: ./scripts/check-panels.sh
