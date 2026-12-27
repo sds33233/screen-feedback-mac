@@ -20,6 +20,7 @@ app="dist/Screen Feedback.app"
 if [[ -d "$app" ]]; then
     /usr/bin/codesign --verify --strict --all-architectures "$app"
     "$app/Contents/MacOS/ScreenFeedback" --self-check
+    "$app/Contents/MacOS/ScreenFeedback" --check-shortcuts
     for locale in en zh-Hans zh-Hant ja ko fr es de pt-BR it ru; do
         "$app/Contents/MacOS/ScreenFeedback" --self-check -uiLanguage "$locale" -speechLanguage es |
             python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["ok"] and r["locale"] == sys.argv[1] and r["speech"]=="es"' "$locale"

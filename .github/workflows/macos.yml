@@ -8,12 +8,21 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Show test environment
+        run: |
+          sw_vers
+          uname -m
+          xcrun swiftc --version
       - name: Build for Apple silicon and Intel
         run: UNIVERSAL=1 ./build.sh
       - name: Verify binary architectures

@@ -11,7 +11,7 @@ import Foundation
             throw StorageLocation.error("Expected rejection: " + name)
         }
         let files = FileManager.default
-        let base = files.temporaryDirectory.appendingPathComponent("storage-test-" + UUID().uuidString, isDirectory: true)
+        let base = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("storage-test-" + UUID().uuidString, isDirectory: true)
         defer { try? files.removeItem(at: base) }
         let location = try StorageLocation.choose(base)
         try check(!location.volumePath.isEmpty && !location.volumeUUID.isEmpty, "real_volume")

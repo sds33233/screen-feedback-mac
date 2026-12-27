@@ -11,7 +11,8 @@ inputs=()
 for src in Sources/*.swift; do
     if [[ "$src" != Sources/ScreenFeedback.swift ]]; then inputs+=("$src"); fi
 done
-xcrun swiftc -D PANEL_TEST -swift-version 5 -module-cache-path "$PWD/.build/ModuleCache"     "${inputs[@]}" "$work/ScreenFeedback.swift" -o "$work/check-panel"
+xcrun --sdk macosx swiftc -D PANEL_TEST -swift-version 5 -target "$(uname -m)-apple-macosx15.0" \
+    -module-cache-path "$PWD/.build/ModuleCache" "${inputs[@]}" "$work/ScreenFeedback.swift" -o "$work/check-panel"
 for lang in en zh-Hans zh-Hant ja ko es fr de pt-BR it ru; do
     "$work/check-panel" --check-layout -uiLanguage "$lang"
 done

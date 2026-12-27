@@ -6,6 +6,10 @@ Run `./scripts/check-panels.sh` in a macOS login session. It creates the actual 
 
 The bundled executable supports `--self-check` and `--check-shortcuts`. The former checks resource and runtime paths. Verify the model with `./scripts/setup-model.sh --check` as well. A path check alone cannot guarantee accurate transcription.
 
+## Cloud checks
+
+The GitHub Actions workflow builds a universal app on macOS 15 (Apple silicon) and macOS 26 (Intel). Each job checks both binary slices, then runs the tests, shortcut checks and offscreen controls on its native architecture. The jobs use synthetic media. They do not request access to a microphone, the screen or personal recordings.
+
 ## Manual acceptance on a Mac
 
 Use a disposable document with no private information. Do not submit a message.

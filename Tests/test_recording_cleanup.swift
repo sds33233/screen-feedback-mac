@@ -3,7 +3,7 @@ import Foundation
 @main struct RecordingCleanupTests {
     static func main() throws {
         let files = FileManager.default
-        let base = files.temporaryDirectory.appendingPathComponent("cleanup-test-" + UUID().uuidString, isDirectory: true)
+        let base = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("cleanup-test-" + UUID().uuidString, isDirectory: true)
         let location = try StorageLocation.choose(base.appendingPathComponent("recordings"))
         let root = URL(fileURLWithPath: location.directory)
         defer { try? files.removeItem(at: base) }
