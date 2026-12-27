@@ -15,6 +15,10 @@ No third-party app, command-line binary, model, library or recording is embedded
 
 The [model setup script](scripts/setup-model.sh) downloads the [converted multilingual base model](https://huggingface.co/ggerganov/whisper.cpp/blob/fb5ed9369c26eaf08392504d8446da431e0fffb9/ggml-base.bin) only when you run it. It checks the SHA-256 before installation. The weights are separate from both the source and application package.
 
+## Test environment
+
+Cloud tests install [imageio-ffmpeg 0.8.2](https://pypi.org/project/imageio-ffmpeg/0.8.2/) in a temporary environment. The Python wrapper uses the [BSD 2-Clause license](docs/licenses/imageio-ffmpeg.txt). The separate FFmpeg executable inside its macOS wheel is governed by its own [FFmpeg license](https://ffmpeg.org/legal.html). Neither the wheel nor its executable is distributed with this project.
+
 ## Earlier experiments and references
 
 The following projects informed early experiments. Their app code and runtime files are excluded from this distribution. Their notices are preserved here for attribution.

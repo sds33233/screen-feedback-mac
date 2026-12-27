@@ -8,7 +8,7 @@ The bundled executable supports `--self-check` and `--check-shortcuts`. The form
 
 ## Cloud checks
 
-The GitHub Actions workflow builds a universal app on macOS 15 (Apple silicon) and macOS 26 (Intel). Each job checks both binary slices, then runs the tests, shortcut checks and offscreen controls on its native architecture. The jobs use synthetic media. They do not request access to a microphone, the screen or personal recordings.
+The GitHub Actions workflow builds a universal app on macOS 15 (Intel) and macOS 26 (Apple silicon). Each job checks both binary slices, then runs the tests, shortcut checks and offscreen controls on its native architecture. The jobs use synthetic media and a temporary Python environment with hash-checked [macOS wheels](../.github/ffmpeg-macos.txt) for FFmpeg. They do not request access to a microphone, the screen or personal recordings.
 
 ## Manual acceptance on a Mac
 

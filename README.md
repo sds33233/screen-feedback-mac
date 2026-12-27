@@ -21,6 +21,8 @@ brew install python ffmpeg whisper.cpp
 open "dist/Screen Feedback.app"
 ```
 
+On Intel Macs, Homebrew may need to build [FFmpeg](https://formulae.brew.sh/formula/ffmpeg) and [whisper.cpp](https://formulae.brew.sh/formula/whisper.cpp) from source. If you already have those tools, skip the Homebrew step. You can point the app at existing executables using the runtime configuration below. For a build without speech recognition, skip both the Homebrew and model steps and keep Python installed.
+
 The model setup downloads a multilingual Whisper base model (about 148 MB) and verifies its checksum. Use `./scripts/setup-model.sh --check` to check an existing installation. Recording and screenshot reports still work with Python alone. Without the speech tools or model, the app warns you and skips transcription.
 
 The build is locally signed. For a universal binary use `UNIVERSAL=1 ./build.sh`. Move the app to its final location before granting permissions. macOS may ask for authorization again after a rebuild. Build from source if a downloaded binary is blocked. Keep macOS security protections enabled.

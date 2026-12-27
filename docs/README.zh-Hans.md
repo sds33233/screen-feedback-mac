@@ -19,6 +19,8 @@ brew install python ffmpeg whisper.cpp
 open "dist/Screen Feedback.app"
 ```
 
+在 Intel Mac 上，Homebrew 可能需要从源码编译 [FFmpeg](https://formulae.brew.sh/formula/ffmpeg) 和 [whisper.cpp](https://formulae.brew.sh/formula/whisper.cpp)。如果已经装好工具，可以跳过 Homebrew 那一步。应用会检查 `/usr/local/bin` 和 `/opt/homebrew/bin`。安装在其他位置时，可在 `~/Library/Application Support/ScreenFeedbackMac/runtime-config.json` 中用 `ffmpeg` 和 `whisperBinary` 指定两个可执行文件的绝对路径。只需录制和截图报告时，保留 Python 即可，可跳过 Homebrew 和下载模型两步。
+
 模型安装脚本会下载约 148 MB 的多语言模型并核对校验值。缺少语音组件时，软件会提示，仍能录制和生成截图报告。生成报告需要 Python。应用在本地签名，建议先放到最终位置再授权，重新构建后 macOS 可能要求重新授权。
 
 ## 用一次就能上手
